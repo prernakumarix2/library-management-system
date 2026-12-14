@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "Library Management System",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "auth": {
+    "type": "basic",
+    "basic": [
+      {"key": "username", "value": "admin", "type": "string"},
+      {"key": "password", "value": "admin123", "type": "string"}
+    ]
+  },
+  "item": [
+    {"name": "List books", "request": {"method": "GET", "url": "{{baseUrl}}/api/books"}},
+    {"name": "Search books", "request": {"method": "GET", "url": "{{baseUrl}}/api/books?q=java"}},
+    {"name": "Add book", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"title\": \"Effective Java\",\n  \"author\": \"Joshua Bloch\",\n  \"isbn\": \"9780134685991\",\n  \"category\": \"Programming\",\n  \"totalCopies\": 3\n}"}, "url": "{{baseUrl}}/api/books"}},
+    {"name": "List members", "request": {"method": "GET", "url": "{{baseUrl}}/api/members"}},
+    {"name": "Register member", "request": {"method": "POST", "header": [{"key": "Content-Type", "value": "application/json"}], "body": {"mode": "raw", "raw": "{\n  \"name\": \"Aarav Sharma\",\n  \"email\": \"aarav@example.com\",\n  \"phone\": \"9876543210\"\n}"}, "url": "{{baseUrl}}/api/members"}},
+    {"name": "Issue book", "request": {"method": "POST", "url": "{{baseUrl}}/api/loans/issue?bookId=1&memberId=1"}},
+    {"name": "Active loans", "request": {"method": "GET", "url": "{{baseUrl}}/api/loans/active"}},
+    {"name": "Return book", "request": {"method": "POST", "url": "{{baseUrl}}/api/loans/1/return"}}
+  ],
+  "variable": [{"key": "baseUrl", "value": "http://localhost:8080"}]
+}
